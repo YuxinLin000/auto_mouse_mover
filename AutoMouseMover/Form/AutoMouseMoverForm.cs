@@ -72,6 +72,8 @@ namespace AutoMouseMover
             mSettings = new SettingsHelper();
             // Load settings
             LoadSettings();
+            // Start automatically
+            Start();
         }
 
         #endregion
@@ -84,21 +86,7 @@ namespace AutoMouseMover
         // Start button
         private void StartButton_Click(object sender, EventArgs e)
         {
-            // Disable GUI on start
-            SetGuiEnabled(false);
-            // Set status
-            SetStatus(mResourceMng.GetString("Running"));
-            // Minimize to tray bar if requested
-            if (MinimizeToTrayBarBox.Checked)
-            {
-                MinimizeWindowToTrayBar();
-            }
-
-            // Initialize auto mouse mover class
-            mAutoMouseMover.Initialize((int)MovingPixelBox.Value, LeftClickAfterMovingBox.Checked);
-            // Set timer interval and start it
-            CursorTimer.Interval = ((int)MovingPeriodBox.Value) * 1000;
-            CursorTimer.Start();
+            Start();
         }
 
         // Stop button
@@ -160,6 +148,24 @@ namespace AutoMouseMover
         // Other events
         //
         #region Other events
+        private void Start()
+        {
+            // Disable GUI on start
+            SetGuiEnabled(false);
+            // Set status
+            SetStatus(mResourceMng.GetString("Running"));
+            // Minimize to tray bar if requested
+            if (MinimizeToTrayBarBox.Checked)
+            {
+                MinimizeWindowToTrayBar();
+            }
+
+            // Initialize auto mouse mover class
+            mAutoMouseMover.Initialize((int)MovingPixelBox.Value, LeftClickAfterMovingBox.Checked);
+            // Set timer interval and start it
+            CursorTimer.Interval = ((int)MovingPeriodBox.Value) * 1000;
+            CursorTimer.Start();
+        }
 
         // Closing form event
         private void AutoMouseMoverForm_FormClosing(object sender, FormClosingEventArgs e)
